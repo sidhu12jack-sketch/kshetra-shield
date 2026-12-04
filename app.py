@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 from backend import create_app
 
 
@@ -55,3 +56,13 @@ def test_db():
  
  if __name__ == "__main__":
  port = int(os.getenv("PORT", 10000))
+=======
+from backend import create_app
+
+
+app = create_app()
+
+
+if __name__ == "__main__":
+    app.run(host="127.0.0.1", port=5000, debug=True)
+>>>>>>> c97e07a3f1b665d687e56a64d1d377a5b0db19c0
