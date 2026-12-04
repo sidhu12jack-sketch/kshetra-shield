@@ -1,0 +1,6 @@
+[
+  "tests/test_api.py::test_health",
+  "tests/test_api.py::test_invalid_urls",
+  "tests/test_api.py::test_suspicious_url",
+  "tests/test_api.py::test_valid_https_url"
+]
