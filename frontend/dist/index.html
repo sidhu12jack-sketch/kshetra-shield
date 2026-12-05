@@ -10,5 +10,43 @@
   </head>
   <body>
     <div id="root"></div>
+    <button id="kshetraBtn">Kshetra</button>
+<button id="kshetraBtn">Kshetra</button>
+
+<style>
+
+#kshetraBtn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: none;
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  z-index: 9999;
+  background: linear-gradient(135deg, #10b981, #059669);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.30);
+  animation: blinkGlow 1.5s infinite;
+}
+
+@keyframes blinkGlow {
+  0% {
+    opacity: 1;
+    box-shadow: 0 0 10px rgba(16,185,129,0.4);
+  }
+  50% {
+    opacity: 0.4;
+    box-shadow: 0 0 30px rgba(16,185,129,0.9);
+  }
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 10px rgba(16,185,129,0.4);
+  }
+}
+</style>
   </body>
 </html>
