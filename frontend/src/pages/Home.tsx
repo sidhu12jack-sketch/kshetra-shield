@@ -3,8 +3,29 @@ import UrlChecker from "../components/UrlChecker";
 import FeatureCard from "../components/FeatureCard";
 
 export default function Home() {
+  const speak = () => {
+    const text = "Hey I am Kshetra Logo";
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = navigator.language || "en-US";
+    speechSynthesis.speak(utter);
+  };
   return (
     <>
+    <img
+        src="/logo.png"
+        alt="Kshetra Logo"
+        onClick={speak}
+        style={{
+          position: "fixed",
+          bottom: "20px",
+          right: "20px",
+          width: "80px",
+          height: "80px",
+          borderRadius: "50%",
+          cursor: "pointer",
+          zIndex: 9999,
+        }}
+      />
       <section className="hero">
         <div className="hero-copy">
           <span className="eyebrow">Agricultural Cybersecurity</span>
