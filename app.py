@@ -1,68 +1,36 @@
-<<<<<<< HEAD
-from backend import create_app
-
-
-app = create_app()
-
-
-if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000, debug=True)
-
-
+from flask import Flask, jsonify
+from flask_cors import CORS
 import os
-from dotenv import load_dotenv
 import mysql.connector
-from flask import Flask
+from dotenv import load_dotenv
 
-load_dotenv()  # .env file-அ load பண்ணும்
+load_dotenv()
 
 app = Flask(__name__)
+CORS(app)
 
 def get_db_connection():
     return mysql.connector.connect(
-        host=os.getenv("MYSQL_HOST", "localhost"),
-        port=int(os.getenv("MYSQL_PORT", 3306)),
-        user=os.getenv("MYSQL_USER"),
-        password=os.getenv("MYSQL_PASSWORD"),
-        database=os.getenv("MYSQL_DATABASE")
+        host=os.getenv("DB_HOST"),
+        user=os.getenv("DB_USER"),
+        password=os.getenv("DB_PASSWORD"),
+        database=os.getenv("DB_NAME"),
+        port=int(os.getenv("DB_PORT", 3306))
     )
 
-@app.route("/test-db")
-def test_db():
+@app.route("/")
+def home():
+    return jsonify({"message": "Kshetra Shield is running"})
+
+@app.route("/health")
+def health():
     try:
         conn = get_db_connection()
-        cursor = conn.cursor()
-        cursor.execute("SELECT 1")
-        result = cursor.fetchone()
-        cursor.close()
         conn.close()
-        return f"MySQL Connected! Result: {result}"
+        return jsonify({"status": "ok", "db": "connected"})
     except Exception as e:
-        return f"Connection Failed: {e}"
-
-        from flask import Flask from flask_sql
-        if __name__ == '__main__':
-    port = int(os.getenv("PORT", 5000))
-    app.run(host="0.0.0.0", port=port)
-
-    from flask import Flask
- import os
- 
- app = Flask(__name__)
- 
- @app.route("/")
- def home():
- return "Kshetra Shield is running!"
- 
- if __name__ == "__main__":
- port = int(os.getenv("PORT", 10000))
-=======
-from backend import create_app
-
-
-app = create_app()
-
+        return jsonify({"status": "ok", "db": "not connected", "error": str(e)})
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000, debug=True)
->>>>>>> c97e07a3f1b665d687e56a64d1d377a5b0db19c0
+    port = int(os.getenv("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
