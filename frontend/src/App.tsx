@@ -8,11 +8,31 @@ import Team from "./pages/Team";
 
 export default function App() {
   const speak = () => {
-    const text = "Hey I am Kshetra Logo";
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = navigator.language || "en-US";
-    speechSynthesis.speak(utter);
+  const supportedLangs = ['ta-IN', 'te-IN', 'hi-IN', 'en-US'];
+
+  const userLang = navigator.language || 'en-US';
+
+  let lang = 'en-US';
+  if (supportedLangs.includes(userLang)) {
+    lang = userLang;
+  } else {
+    const found = supportedLangs.find((l) => l.startsWith(userLang.slice(0, 2)));
+    if (found) {
+      lang = found;
+    }
+  }
+
+   const texts: Record<string, string> = {
+    'ta-IN': 'வணக்கம், நான் க்ஷேத்ரா லோகோ',
+    'te-IN': 'నమస్కారం, నేను క్షేత్ర లోగో',
+    'hi-IN': 'नमस्ते, मैं क्षेत्र लोगो हूँ',
+    'en-US': 'Hey I am Kshetra Logo',
   };
+
+  const utter = new SpeechSynthesisUtterance(texts[lang]);
+  utter.lang = lang;
+  speechSynthesis.speak(utter);
+};
 
   return (
     <>
