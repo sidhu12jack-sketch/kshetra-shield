@@ -7,6 +7,13 @@ import Solution from "./pages/Solution";
 import Team from "./pages/Team";
 
 export default function App() {
+  const speak = () => {
+    const text = "Hey I am Kshetra Logo";
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = navigator.language || "en-US";
+    speechSynthesis.speak(utter);
+  };
+
   return (
     <>
       <Navbar />
@@ -18,16 +25,24 @@ export default function App() {
           <Route path="/team" element={<Team />} />
         </Routes>
       </main>
-      <Footer />
-       <button style={{ position: 'fixed', top: '20px', right: '20px', width: '100px', height: '100px', borderRadius: '50%', border: 'none', color: 'white', fontWeight: 'bold', fontSize: '16px', cursor: 'pointer', zIndex: 9999, background: 'linear-gradient(135deg, #10b981, #059669)', boxShadow: '0 8px 20px rgba(0,0,0,0.30)', animation: 'blinkGlow 1.5s infinite' }}>Kshetra</button>
 
-      <style>{`
-        @keyframes blinkGlow {
-          0% { opacity: 1; box-shadow: 0 0 10px rgba(16,185,129,0.4); }
-          50% { opacity: 0.4; box-shadow: 0 0 30px rgba(16,185,129,0.9); }
-          100% { opacity: 1; box-shadow: 0 0 10px rgba(16,185,129,0.4); }
-        }
-      `}</style>
+      <img
+        src="/logo.png"
+        alt="Kshetra Logo"
+        onClick={speak}
+        style={{
+          position: "fixed",
+          bottom: "20px",
+          right: "20px",
+          width: "80px",
+          height: "80px",
+          borderRadius: "50%",
+          cursor: "pointer",
+          zIndex: 9999,
+        }}
+      />
+
+      <Footer />
     </>
   );
 }
